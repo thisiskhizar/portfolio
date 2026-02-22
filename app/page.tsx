@@ -3,6 +3,8 @@ import AboutSection from "@/components/AboutSection";
 import BlogSection from "@/components/BlogSection";
 import ContactSection from "@/components/ContactSection";
 import ExperienceSection from "@/components/ExperienceSection";
+import LoadingScreen from "@/components/LoadingScreen";
+import MobileStickyNav from "@/components/MobileStickyNav";
 import Navigation from "@/components/Navigation";
 import ProjectsSection from "@/components/ProjectsSection";
 import SocialIcons from "@/components/SocialIcons";
@@ -56,6 +58,8 @@ export default function Index() {
 
   return (
     <>
+      {loading && <LoadingScreen onComplete={() => setLoading(false)} />}
+      <MobileStickyNav activeSection={activeSection} />
       <div className="relative min-h-screen bg-background">
         {/* Spotlight gradient */}
         <div
