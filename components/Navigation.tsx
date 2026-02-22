@@ -24,7 +24,7 @@ const Navigation = ({ activeSection }: NavigationProps) => (
               className={`text-xs font-bold uppercase tracking-widest transition-colors duration-200 ${
                 activeSection === id
                   ? "text-slate-light"
-                  : "text-muted-foreground group-hover:text-foreground"
+                  : "text-slate-light group-hover:text-foreground"
               }`}
             >
               {label}

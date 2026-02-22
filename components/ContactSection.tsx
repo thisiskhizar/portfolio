@@ -1,101 +1,121 @@
 "use client";
 
-import { useState } from "react";
+import { useForm, ValidationError } from "@formspree/react";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
+import { Button } from "@/components/ui/button";
+import { Label } from "@/components/ui/label";
+import { useToast } from "@/hooks/use-toast";
 import ScrollReveal from "@/components/ScrollReveal";
+import { useEffect } from "react";
 
 const ContactSection = () => {
-  const [formData, setFormData] = useState({
-    name: "",
-    email: "",
-    message: "",
-  });
+  const { toast } = useToast();
+  const [state, handleSubmit] = useForm("xreayjej");
 
-  const handleChange = (
-    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
-  ) => {
-    const { name, value } = e.target;
-    setFormData((prev) => ({ ...prev, [name]: value }));
-  };
-
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    // For now, do nothing
-    console.log("Form submitted:", formData);
-    alert("Form submitted (but does nothing)!");
-    setFormData({ name: "", email: "", message: "" });
-  };
+  useEffect(() => {
+    if (state.succeeded) {
+      toast({
+        title: "Message sent!",
+        description: "Thanks for reaching out. I'll get back to you soon.",
+      });
+      // Reset form after success
+      const formElement = document.getElementById(
+        "contact-form",
+      ) as HTMLFormElement;
+      if (formElement) formElement.reset();
+    }
+  }, [state.succeeded, toast]);
 
   return (
     <section id="contact" className="mb-24 scroll-mt-24">
       <ScrollReveal>
-        <div className="max-w-lg space-y-8">
-          <p className="text-muted-foreground leading-relaxed">
+        <div className="max-w-lg">
+          <p className="text-muted-foreground leading-relaxed mb-8">
             I'm always open to new opportunities and interesting projects.
             Whether you have a question, want to collaborate, or just want to
             say hi — feel free to reach out and I'll get back to you as soon as
-            I can!
+            I can. And yes, the form below actually works… I promise it won’t
+            disappear into the void of the internet 😄
           </p>
-
-          <form onSubmit={handleSubmit} className="space-y-5">
+          <form id="contact-form" onSubmit={handleSubmit} className="space-y-5">
             <div>
-              <label
+              <Label
                 htmlFor="name"
                 className="text-foreground text-sm mb-1.5 block"
               >
                 Name
-              </label>
-              <input
+              </Label>
+              <Input
                 id="name"
                 name="name"
+                required
                 placeholder="Your name"
-                className="w-full bg-secondary border border-border text-foreground placeholder:text-muted-foreground px-3 py-2 rounded focus:border-primary focus:ring focus:ring-primary/30"
-                value={formData.name}
-                onChange={handleChange}
+                className="bg-secondary border-border text-foreground placeholder:text-muted-foreground focus-visible:ring-primary/80"
+              />
+              <ValidationError
+                prefix="Name"
+                field="name"
+                errors={state.errors}
+                className="text-destructive text-xs mt-1"
               />
             </div>
-
             <div>
-              <label
+              <Label
                 htmlFor="email"
                 className="text-foreground text-sm mb-1.5 block"
               >
                 Email
-              </label>
-              <input
+              </Label>
+              <Input
                 id="email"
-                name="email"
                 type="email"
+                name="email"
+                required
                 placeholder="your@email.com"
-                className="w-full bg-secondary border border-border text-foreground placeholder:text-muted-foreground px-3 py-2 rounded focus:border-primary focus:ring focus:ring-primary/30"
-                value={formData.email}
-                onChange={handleChange}
+                className="bg-secondary border-border text-foreground placeholder:text-muted-foreground focus-visible:ring-primary/80"
+              />
+              <ValidationError
+                prefix="Email"
+                field="email"
+                errors={state.errors}
+                className="text-destructive text-xs mt-1"
               />
             </div>
-
             <div>
-              <label
+              <Label
                 htmlFor="message"
                 className="text-foreground text-sm mb-1.5 block"
               >
                 Message
-              </label>
-              <textarea
+              </Label>
+              <Textarea
                 id="message"
                 name="message"
+                required
                 placeholder="Your message..."
                 rows={5}
-                className="w-full bg-secondary border border-border text-foreground placeholder:text-muted-foreground px-3 py-2 rounded focus:border-primary focus:ring focus:ring-primary/30"
-                value={formData.message}
-                onChange={handleChange}
+                className="bg-secondary border-border text-foreground placeholder:text-muted-foreground focus-visible:ring-primary/80"
+              />
+              <ValidationError
+                prefix="Message"
+                field="message"
+                errors={state.errors}
+                className="text-destructive text-xs mt-1"
               />
             </div>
-
-            <button
+            <Button
               type="submit"
-              className="bg-primary text-primary-foreground hover:bg-primary/90 font-medium px-6 py-2 rounded"
+              disabled={state.submitting}
+              className="border border-primary bg-background text-primary hover:bg-primary/10 font-medium"
             >
-              Send Message
-            </button>
+              {state.submitting ? "Sending..." : "Send Message"}
+            </Button>
+            {state.succeeded && (
+              <p className="text-sm text-green-600 dark:text-green-500 mt-2">
+                Thanks for your message! I'll get back to you soon.
+              </p>
+            )}
           </form>
         </div>
       </ScrollReveal>

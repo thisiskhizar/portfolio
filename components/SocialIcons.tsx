@@ -18,7 +18,7 @@ const SocialIcons = () => (
           aria-label={label}
           className="block text-muted-foreground hover:text-foreground transition-colors duration-200"
         >
-          <Icon className="w-5 h-5" />
+          <Icon className="w-6 h-6" />
         </a>
       </li>
     ))}

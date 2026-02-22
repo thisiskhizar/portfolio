@@ -3,6 +3,7 @@ import AboutSection from "@/components/AboutSection";
 import BlogSection from "@/components/BlogSection";
 import ContactSection from "@/components/ContactSection";
 import ExperienceSection from "@/components/ExperienceSection";
+import FooterSection from "@/components/FooterSection";
 import LoadingScreen from "@/components/LoadingScreen";
 import MobileStickyNav from "@/components/MobileStickyNav";
 import Navigation from "@/components/Navigation";
@@ -102,6 +103,7 @@ export default function Index() {
             <TestimonialsSection />
             <BlogSection />
             <ContactSection />
+            <FooterSection />
           </main>
         </div>
       </div>

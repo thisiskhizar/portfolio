@@ -168,7 +168,7 @@
 
   .nav-indicator-active {
     @apply w-16;
-    background: hsl(var(--teal));
+    background: hsl(var(--foreground));
   }
 
   .card-hover {
