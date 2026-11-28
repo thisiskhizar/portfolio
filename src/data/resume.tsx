@@ -34,7 +34,7 @@ export const DATA = {
   description:
     "AI Engineer building Agentic Systems, RAG & Voice AI over scalable Cloud architectures.",
   summary:
-    "I'm an AI Engineer who enjoys turning complex LLM ideas into reliable production systems. At [3Knots Digital](/#work), I build real-time conversational voice agents and automated B2B sales pipelines. Previously, I engineered agentic workflows and hybrid RAG platforms at [Engage Consulting](/#work), after shipping full-stack web, mobile, and async data pipelines at [Making Big Inc.](/#work)—pairing applied AI with solid backend and cloud foundations.",
+    "I love taking ambitious AI ideas from rough prototypes to dependable products that genuinely help people work faster. Over the past few years, I’ve grown from building full-stack web, React Native mobile apps, and Node.js/PostgreSQL backends at Making Big Inc. to engineering agentic workflows and hybrid RAG systems at Engage Consulting, and now building real-time voice agents and automated B2B outreach at 3Knots Digital. Along the way, I’ve picked up habits around clean APIs, background queues, and thoughtful evaluation so the software feels natural on the surface and rock-solid underneath.",
   avatarUrl: "/me.jpg",
   skills: [
     { name: "LangGraph", icon: LangGraph },
@@ -104,7 +104,7 @@ export const DATA = {
       start: "Oct 2026",
       end: "Present",
       description:
-        "Architected a LiveKit and Telnyx SIP conversational voice agent (Deepgram Nova-3, Gemini 3.5 Flash with Flash-Lite fallback, ElevenLabs, S3 Egress, FastAPI/Postgres/Redis/Inngest, HMAC webhook_outbox sync), cutting voice costs by ~80%. Built an AI B2B lead generation and outreach platform (Next.js, TypeScript, Drizzle, Go/Playwright + Apify, phone verification, Gemini scoring/hooks), reducing research time 90% and lifting conversation rates 3x.",
+        "At 3Knots Digital, I build real-time conversational voice agents and automated B2B lead outreach tools so sales teams can spend more time on real conversations instead of manual research. Working across LiveKit, Telnyx, Gemini, Deepgram, ElevenLabs, FastAPI, PostgreSQL, and Next.js, I’ve enjoyed shaping low-latency voice flows and reliable background pipelines that respond quickly and keep teams moving.",
     },
     {
       company: "Engage Consulting",
@@ -116,7 +116,7 @@ export const DATA = {
       start: "Aug 2025",
       end: "Sep 2026",
       description:
-        "Led AI integration for CompCore HRMS, shipping Total Offer AI (plan-and-execute advisor with deterministic tool validation, 95% tool-selection accuracy), hybrid BM25 + vector RAG with RRF and cross-encoder reranking (0.95+ Recall@10, p95 <800ms), and automated job-taxonomy mapping. Scaled multi-tenant Django/DRF and PostgreSQL backends with 70+ RBAC permission classes, JWT auth, Celery + Redis, and AWS S3.",
+        "At Engage Consulting, I helped bring agentic workflows, hybrid search, and AI-assisted features into enterprise HR products. My favorite part was turning slow, manual workflows—like policy lookup and job mapping—into faster, more consistent experiences backed by Python, Django, PostgreSQL, and asynchronous job queues.",
     },
     {
       company: "Making Big Inc.",
@@ -128,7 +128,7 @@ export const DATA = {
       start: "Feb 2025",
       end: "Aug 2025",
       description:
-        "Shipped sReceipt's React Native (Expo) app to the App Store and Google Play with VisionKit/ML Kit scanning, maintaining 99% crash-free sessions across 10 releases. Built a self-hosted Postfix/Dovecot, Sieve, and Redis email ingestion pipeline alongside a 60+ endpoint Node.js/Express, Prisma/MySQL backend and React dashboard deployed on a Linux VPS with Nginx/TLS, PM2, and GitHub Actions CI.",
+        "At Making Big Inc., I helped ship a digital receipt platform across mobile, web, and backend services so everyday expense tracking felt effortless. From building React Native screens and on-device scanning to wiring up email ingestion and Node.js/MySQL APIs on Linux servers, I enjoyed owning features end to end and seeing them reach real users.",
     },
     {
       company: "Net2Apps",
@@ -140,7 +140,7 @@ export const DATA = {
       start: "May 2023",
       end: "Jun 2023",
       description:
-        "Built Python and Selenium Page Object Model test automation and validation suites for SAP SuccessFactors HCM, expanding test coverage by 90%+ across 22 enterprise workflows with automated Pandas and Google Sheets API defect reporting.",
+        "At Net2Apps, I built Python and Selenium test automation and data-validation tools that spared teammates from repetitive manual checks. Seeing a routine QA process become faster and easier to trust was an early highlight of how thoughtful automation lightens a team’s day-to-day load.",
     },
     {
       company: "Bits Pro",
@@ -152,7 +152,7 @@ export const DATA = {
       start: "Jun 2022",
       end: "Aug 2022",
       description:
-        "Developed FastAPI, PostgreSQL, Pydantic, and SQLAlchemy REST APIs for Vendor View360, paired with Celery Beat and Redis scheduled workers for automated compliance reminders.",
+        "At Bits Pro, I spent my time building FastAPI and PostgreSQL services along with scheduled background reminders that kept compliance tasks from slipping through the cracks. It gave me a lasting appreciation for clean data models, quiet reliability, and software that works faithfully in the background.",
     },
   ],
   education: [
