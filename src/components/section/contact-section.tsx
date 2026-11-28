@@ -1,8 +1,12 @@
-import Link from "next/link";
+"use client";
+
+import { useContactModal } from "@/components/contact-modal";
 import { FlickeringGrid } from "@/components/magicui/flickering-grid";
 import { DATA } from "@/data/resume";
 
 export default function ContactSection() {
+  const { open } = useContactModal();
+
   return (
     <div className="border rounded-xl p-10 relative">
       <div className="absolute -top-4 border bg-primary z-10 rounded-xl px-4 py-1 left-1/2 -translate-x-1/2">
@@ -24,17 +28,24 @@ export default function ContactSection() {
           Get in Touch
         </h2>
         <p className="mx-auto max-w-lg text-muted-foreground text-balance">
-          Want to chat? Send me an{" "}
-          <Link
-            href={`mailto:${DATA.contact.email}`}
-            className="text-blue-500 hover:underline underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 rounded-sm"
+          Want to chat?{" "}
+          <button
+            type="button"
+            onClick={open}
+            className="text-blue-600 dark:text-blue-400 underline underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 rounded-sm cursor-pointer font-medium"
           >
-            email at {DATA.contact.email}
-          </Link>{" "}
+            Click here to send me a message
+          </button>{" "}
+          or reach out at{" "}
+          <a
+            href={`mailto:${DATA.contact.email}`}
+            className="text-blue-600 dark:text-blue-400 underline underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 rounded-sm"
+          >
+            {DATA.contact.email}
+          </a>{" "}
           and I&apos;ll get back to you whenever I can.
         </p>
       </div>
     </div>
   );
 }
-

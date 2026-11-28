@@ -1,8 +1,9 @@
-/* eslint-disable @next/next/no-img-element */
 import BlurFade from "@/components/magicui/blur-fade";
 import BlurFadeText from "@/components/magicui/blur-fade-text";
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { LogoAvatar } from "@/components/logo-avatar";
+import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { DATA } from "@/data/resume";
+import Image from "next/image";
 import Link from "next/link";
 import Markdown from "react-markdown";
 import ContactSection from "@/components/section/contact-section";
@@ -14,8 +15,39 @@ import { ArrowUpRight } from "lucide-react";
 const BLUR_FADE_DELAY = 0.04;
 
 export default function Page() {
+  const personJsonLd = JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "Person",
+    name: DATA.name,
+    url: DATA.url,
+    image: DATA.avatarUrl ? `${DATA.url}${DATA.avatarUrl}` : undefined,
+    jobTitle: "AI Engineer",
+    description: DATA.description,
+    email: `mailto:${DATA.contact.email}`,
+    address: {
+      "@type": "PostalAddress",
+      addressLocality: "Karachi",
+      addressCountry: "PK",
+    },
+    sameAs: Object.values(DATA.contact.social)
+      .map((s) => s.url)
+      .filter((url) => url.startsWith("http")),
+    alumniOf: DATA.education.map((edu) => ({
+      "@type": "CollegeOrUniversity",
+      name: edu.school,
+      url: edu.href || undefined,
+    })),
+  }).replace(/</g, "\\u003c");
+
   return (
     <main className="min-h-dvh flex flex-col gap-14 relative">
+      <script
+        type="application/ld+json"
+        suppressHydrationWarning
+        dangerouslySetInnerHTML={{
+          __html: personJsonLd,
+        }}
+      />
       <section id="hero">
         <div className="mx-auto w-full max-w-2xl space-y-8">
           <div className="gap-2 gap-y-6 flex flex-col md:flex-row justify-between">
@@ -34,16 +66,20 @@ export default function Page() {
             </div>
             <BlurFade delay={BLUR_FADE_DELAY} className="order-1 md:order-2">
               <Avatar className="size-24 md:size-32 border rounded-full shadow-lg ring-4 ring-muted">
-                {DATA.avatarUrl && (
-                  <AvatarImage
+                {DATA.avatarUrl ? (
+                  <Image
                     alt={DATA.name}
                     src={DATA.avatarUrl}
+                    fill
+                    sizes="(max-width: 768px) 96px, 128px"
+                    priority
                     className="object-cover"
                   />
+                ) : (
+                  <AvatarFallback className="text-2xl md:text-3xl font-semibold">
+                    {DATA.initials}
+                  </AvatarFallback>
                 )}
-                <AvatarFallback className="text-2xl md:text-3xl font-semibold">
-                  {DATA.initials}
-                </AvatarFallback>
               </Avatar>
             </BlurFade>
           </div>
@@ -83,15 +119,7 @@ export default function Page() {
               const rowContent = (
                 <>
                   <div className="flex items-center gap-x-3 flex-1 min-w-0">
-                    {education.logoUrl ? (
-                      <img
-                        src={education.logoUrl}
-                        alt={education.school}
-                        className="size-8 md:size-10 p-1 border rounded-full shadow ring-2 ring-border overflow-hidden object-contain bg-white flex-none"
-                      />
-                    ) : (
-                      <div className="size-8 md:size-10 p-1 border rounded-full shadow ring-2 ring-border bg-muted flex-none" />
-                    )}
+                    <LogoAvatar src={education.logoUrl} alt={education.school} />
                     <div className="flex-1 min-w-0 flex flex-col gap-0.5">
                       <div className="font-semibold leading-none flex items-center gap-2">
                         {education.school}
@@ -151,7 +179,12 @@ export default function Page() {
                 delay={BLUR_FADE_DELAY * 10 + Math.min(id * 0.015, 0.35)}
               >
                 <div className="border bg-background border-border ring-2 ring-border/20 rounded-xl h-8 w-fit px-4 flex items-center gap-2">
-                  {skill.icon && <skill.icon className="size-4 rounded overflow-hidden object-contain" />}
+                  {skill.icon && (
+                    <skill.icon
+                      className="size-4 rounded overflow-hidden object-contain"
+                      aria-hidden="true"
+                    />
+                  )}
                   <span className="text-foreground text-sm font-medium">{skill.name}</span>
                 </div>
               </BlurFade>

@@ -1,6 +1,6 @@
-/* eslint-disable @next/next/no-img-element */
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
+import { LogoAvatar } from "@/components/logo-avatar";
 import { DATA } from "@/data/resume";
 
 interface CertificationItem {
@@ -36,15 +36,10 @@ export default function CertificationsSection() {
         {certifications.map((cert) => {
           const rowContent = (
             <div className="flex items-center gap-x-3 flex-1 min-w-0">
-              {cert.logoUrl ? (
-                <img
-                  src={cert.logoUrl}
-                  alt={`${cert.title} (${cert.issuer})`}
-                  className="size-8 md:size-10 p-1 border rounded-full shadow ring-2 ring-border overflow-hidden object-contain bg-white flex-none"
-                />
-              ) : (
-                <div className="size-8 md:size-10 p-1 border rounded-full shadow ring-2 ring-border bg-muted flex-none" />
-              )}
+              <LogoAvatar
+                src={cert.logoUrl}
+                alt={`${cert.title} (${cert.issuer})`}
+              />
               <div className="flex-1 min-w-0 flex flex-col gap-0.5">
                 <div className="font-semibold leading-snug flex items-center gap-2">
                   {cert.title}

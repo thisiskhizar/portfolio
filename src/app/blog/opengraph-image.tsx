@@ -1,6 +1,7 @@
  
+/* eslint-disable @next/next/no-img-element */
 import { ImageResponse } from "next/og";
-import { DATA } from "@/data/resume";
+import { arrayBufferToDataUrl } from "@/lib/og";
 
 export const runtime = "edge";
 
@@ -105,14 +106,26 @@ const styles = {
     },
 } as const;
 
+const getAvatarDataUrl = async () => {
+    try {
+        const buffer = await fetch(
+            new URL("../../../public/me.jpg", import.meta.url)
+        ).then((res) => res.arrayBuffer());
+        return arrayBufferToDataUrl(buffer, "image/jpeg");
+    } catch (error) {
+        console.error("Failed to load avatar:", error);
+        return undefined;
+    }
+};
+
 export default async function Image() {
     try {
-        const fontData = await getFontData();
+        const [fontData, imageUrl] = await Promise.all([
+            getFontData(),
+            getAvatarDataUrl(),
+        ]);
         const title = "Blog";
         const description = "Notes on AI engineering, agentic systems, voice AI, and backend architecture.";
-        const imageUrl = DATA.avatarUrl
-            ? new URL(DATA.avatarUrl, DATA.url).toString()
-            : undefined;
 
         return new ImageResponse(
             (

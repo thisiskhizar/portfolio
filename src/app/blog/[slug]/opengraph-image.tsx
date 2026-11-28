@@ -1,8 +1,9 @@
  
 
+/* eslint-disable @next/next/no-img-element */
 import { ImageResponse } from "next/og";
 import { allPosts } from "content-collections";
-import { DATA } from "@/data/resume";
+import { arrayBufferToDataUrl } from "@/lib/og";
 
 export const runtime = "edge";
 
@@ -121,18 +122,30 @@ const styles = {
     },
 } as const;
 
+const getAvatarDataUrl = async () => {
+    try {
+        const buffer = await fetch(
+            new URL("../../../../public/me.jpg", import.meta.url)
+        ).then((res) => res.arrayBuffer());
+        return arrayBufferToDataUrl(buffer, "image/jpeg");
+    } catch (error) {
+        console.error("Failed to load avatar:", error);
+        return undefined;
+    }
+};
+
 export default async function Image({
     params,
 }: {
     params: Promise<{ slug: string }>;
 }) {
     try {
-        const fontData = await getFontData();
-        const { slug } = await params;
+        const [fontData, imageUrl, { slug }] = await Promise.all([
+            getFontData(),
+            getAvatarDataUrl(),
+            params,
+        ]);
         const post = allPosts.find((p) => p._meta.path.replace(/\.mdx$/, "") === slug);
-        const imageUrl = DATA.avatarUrl
-            ? new URL(DATA.avatarUrl, DATA.url).toString()
-            : undefined;
 
         if (!post) {
             return new ImageResponse(

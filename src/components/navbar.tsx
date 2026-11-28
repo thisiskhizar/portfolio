@@ -1,3 +1,6 @@
+"use client";
+
+import { useContactModal } from "@/components/contact-modal";
 import { Dock, DockIcon } from "@/components/magicui/dock";
 import { ModeToggle } from "@/components/mode-toggle";
 import { Separator } from "@/components/ui/separator";
@@ -10,6 +13,8 @@ import {
 import { DATA } from "@/data/resume";
 
 export default function Navbar() {
+  const { open: openContactModal } = useContactModal();
+
   return (
     <div className="pointer-events-none fixed inset-x-0 bottom-4 z-30">
       <Dock className="z-50 pointer-events-auto relative h-14 p-2 w-fit mx-auto flex gap-2 border bg-card/90 backdrop-blur-3xl shadow-[0_0_10px_3px] shadow-primary/5">
@@ -20,6 +25,7 @@ export default function Navbar() {
               <TooltipTrigger asChild>
                 <a
                   href={item.href}
+                  aria-label={item.label}
                   target={isExternal ? "_blank" : undefined}
                   rel={isExternal ? "noopener noreferrer" : undefined}
                 >
@@ -46,20 +52,35 @@ export default function Navbar() {
         {Object.entries(DATA.contact.social)
           .filter(([_, social]) => social.navbar)
           .map(([name, social], index) => {
+            const isEmail = name === "email" || social.url.startsWith("mailto:");
             const isExternal = social.url.startsWith("http");
             const IconComponent = social.icon;
             return (
               <Tooltip key={`social-${name}-${index}`}>
                 <TooltipTrigger asChild>
-                  <a
-                    href={social.url}
-                    target={isExternal ? "_blank" : undefined}
-                    rel={isExternal ? "noopener noreferrer" : undefined}
-                  >
-                    <DockIcon className="rounded-3xl cursor-pointer size-full bg-background p-0 text-muted-foreground hover:text-foreground hover:bg-muted backdrop-blur-3xl border border-border transition-colors">
-                      <IconComponent className="size-full rounded-sm overflow-hidden object-contain" />
-                    </DockIcon>
-                  </a>
+                  {isEmail ? (
+                    <button
+                      type="button"
+                      onClick={openContactModal}
+                      aria-label={social.name}
+                      className="cursor-pointer"
+                    >
+                      <DockIcon className="rounded-3xl cursor-pointer size-full bg-background p-0 text-muted-foreground hover:text-foreground hover:bg-muted backdrop-blur-3xl border border-border transition-colors">
+                        <IconComponent className="size-full rounded-sm overflow-hidden object-contain" />
+                      </DockIcon>
+                    </button>
+                  ) : (
+                    <a
+                      href={social.url}
+                      aria-label={social.name}
+                      target={isExternal ? "_blank" : undefined}
+                      rel={isExternal ? "me noopener noreferrer" : undefined}
+                    >
+                      <DockIcon className="rounded-3xl cursor-pointer size-full bg-background p-0 text-muted-foreground hover:text-foreground hover:bg-muted backdrop-blur-3xl border border-border transition-colors">
+                        <IconComponent className="size-full rounded-sm overflow-hidden object-contain" />
+                      </DockIcon>
+                    </a>
+                  )}
                 </TooltipTrigger>
                 <TooltipContent
                   side="top"
